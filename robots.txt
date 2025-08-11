@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pixelmecaniquetls.netlify.app/sitemap.xml

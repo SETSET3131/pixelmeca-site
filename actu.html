@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Actus — PixelMécanique Toulouse</title>
+<meta name="description" content="Sélection d'actualités High-Tech & Hardware (Les Numériques, Tom's Hardware, etc.), triées et lisibles."/>
+<link rel="icon" type="image/png" href="logo.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Actus — PixelMécanique Toulouse"/>
+<meta property="og:description" content="Sélection d'actualités High-Tech & Hardware (Les Numériques, Tom's Hardware, etc.), triées et lisibles."/>
+<meta property="og:image" content="og-cover.png"/>
+<meta property="og:url" content="https://pixelmecaniquetls.netlify.app/actu.html"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="og-cover.png"/>
+<link rel="canonical" href="https://pixelmecaniquetls.netlify.app/actu.html"/>
+<style>
+:root{--teal:#10bda6;--teal2:#0ea5a0;--ink:#111827;--slate:#1f2937;--line:#2b3545;--text:#f3f5f7;--muted:#c9d0d6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:linear-gradient(135deg,var(--slate),var(--ink));min-height:100vh;position:relative;}
+body::before{content:"";position:fixed;inset:0;background:url('background_pixel_mecanique_dense.png') repeat;opacity:.12;pointer-events:none;z-index:-1;}
+a{color:var(--teal);text-decoration:none} a:hover{text-decoration:underline}
+header,footer{background:var(--slate);padding:.75rem 1rem;border-bottom:1px solid var(--line);box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-name{font-weight:700}
+nav a{margin:0 .5rem;font-weight:700;color:#f9fafb} nav a:hover{color:var(--teal)}
+.lang-switch{display:flex;gap:.5rem;}
+.lang-btn{background:var(--teal);color:#041016;padding:.3rem .7rem;border:none;border-radius:5px;cursor:pointer;font-weight:700;}
+.lang-btn.active{background:var(--teal2)} .lang-btn:hover{background:var(--teal2);}
+section{padding:2rem 1rem;max-width:1100px;margin:auto}
+h1{color:var(--teal);margin:0 0 .8rem}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:.6rem 0 1rem}
+.controls input,.controls select{padding:.5rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(17,24,39,.3);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:rgba(17,24,39,.32);border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{width:100%;height:150px;object-fit:cover;background:#0b1220}
+.meta{font-size:.85rem;color:#c9d0d6;padding:8px 12px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto;display:flex;justify-content:space-between;gap:8px}
+.item-body{padding:12px}
+.item-body h3{margin:0 0 .35rem 0;color:#f9fafb;font-size:1.05rem}
+.item-body p{color:#c9d0d6;font-size:.95rem;line-height:1.45}
+.skel{animation:pulse 1.2s infinite ease-in-out;background:linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.12), rgba(255,255,255,.06));background-size:200% 100%}
+.skel.card{height:280px;border-radius:12px}
+.empty{opacity:.8;text-align:center;padding:1.2rem;border:1px dashed rgba(255,255,255,.2);border-radius:12px}
+.pagination{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.pagination button{padding:.5rem .75rem;border-radius:8px;background:rgba(17,24,39,.5);border:1px solid rgba(255,255,255,.14);color:var(--text);cursor:pointer}
+.pagination button[disabled]{opacity:.6;cursor:not-allowed}
+@keyframes pulse{0%{background-position:0% 0}100%{background-position:200% 0}}
+@media (max-width:640px){
+  .bar{flex-wrap:wrap;gap:8px}
+  nav[aria-label="Navigation"]{display:flex;flex-wrap:wrap;gap:8px 6px}
+  nav[aria-label="Navigation"] a{display:inline-flex;align-items:center;padding:.38rem .62rem;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:.82rem}
+  .lang-switch{order:3;width:100%;justify-content:center;gap:10px;margin:6px 0 0}
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Aller au contenu</a>
+  <header>
+    <div class="bar">
+      <div class="brand-name" data-i18n="brand">PixelMécanique Toulouse</div>
+      <nav aria-label="Navigation">
+        <a href="index.html#services" data-i18n="nav_services">Services</a>
+        <a href="index.html#contact" data-i18n="nav_contact">Contact</a>
+        <a href="horaires-zone.html" data-i18n="nav_hours">Horaires &amp; Zone</a>
+        <a href="actu.html" data-i18n="nav_news">Actus</a>
+        <a href="soutiens.html" data-i18n="nav_support">Soutiens &amp; Dons</a>
+      </nav>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" data-lang="cs" onclick="setLang('cs')">CZ</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section>
+      <h1>Actus high‑tech & hardware</h1>
+      <div class="controls">
+        <input id="q" type="search" data-i18n-placeholder="ph_search" placeholder="Rechercher un article…">
+        <select id="source"><option value="" data-i18n="opt_all_sources">Toutes les sources</option></select>
+        <select id="tag"><option value="" data-i18n="opt_all_tags">Tous les tags</option></select>
+        <select id="limit">
+          <option>24</option><option>40</option><option>60</option>
+        </select>
+        <button id="refresh" type="button" data-i18n="btn_refresh">Actualiser</button>
+      </div>
+      <div id="list" class="grid" aria-live="polite"></div>
+      <div class="pagination">
+        <button id="prev" disabled data-i18n="btn_prev">Précédent</button>
+        <span id="pageInfo" style="align-self:center"></span>
+        <button id="next" disabled data-i18n="btn_next">Suivant</button>
+      </div>
+    </section>
+  </main>
+  <footer>© 2025 — PixelMécanique Toulouse</footer>
+
+<script>
+
+(function(){
+  if (window.__i18nEngineLoadedV3) return; window.__i18nEngineLoadedV3 = true;
+  function getLang(explicit){
+    var L = explicit || (function(){ try { return localStorage.getItem('siteLang'); } catch(e){ return null; } })() || (navigator.language || 'fr').slice(0,2);
+    return L;
+  }
+  window.applyI18n = function(dict, lang){
+    try{
+      var L = getLang(lang);
+      var F = function(k){ return (dict.fr && dict.fr[k]) || ""; };
+      document.documentElement.setAttribute('lang', L);
+      document.querySelectorAll('[data-i18n]').forEach(function(el){
+        var k = el.getAttribute('data-i18n');
+        var t = (dict[L] && dict[L][k]) || F(k) || el.textContent;
+        el.innerHTML = t;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+        var k = el.getAttribute('data-i18n-placeholder');
+        var t = (dict[L] && dict[L][k]) || F(k);
+        if (t) el.setAttribute('placeholder', t);
+      });
+      document.querySelectorAll('[data-i18n-attr]').forEach(function(el){
+        var spec = el.getAttribute('data-i18n-attr'); if(!spec) return;
+        spec.split(',').forEach(function(p){
+          var pr = p.split(':');
+          var a = (pr[0]||'').trim();
+          var k = (pr[1]||'').trim();
+          var t = (dict[L] && dict[L][k]) || F(k);
+          if (a && t) el.setAttribute(a, t);
+        });
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===L); });
+      if (dict[L] && dict[L]['doc_title']) document.title = dict[L]['doc_title'];
+    }catch(e){}
+  };
+  window.setLang = function(lang){
+    try{ localStorage.setItem('siteLang', lang); }catch(e){}
+    if (window.__pageDict) applyI18n(window.__pageDict, lang);
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    if (window.__pageDict) applyI18n(window.__pageDict);
+  });
+})();
+
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"Actus — PixelMécanique Toulouse","url":"https://pixelmecaniquetls.netlify.app/actu.html","about":"Sélection d'actualités High-Tech & Hardware"}
+</script>
+
+<script>
+const API = '/api/getFeeds';
+
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+const state = { page: 1, limit: 24, source: '', tag: '', q: '' };
+
+function params(){
+  const p = new URLSearchParams();
+  if (state.limit) p.set('limit', state.limit);
+  if (state.page) p.set('page', state.page);
+  if (state.source) p.set('source', state.source);
+  if (state.tag) p.set('tag', state.tag);
+  if (state.q) p.set('q', state.q);
+  return p.toString();
+}
+
+function skelCard(){
+  const div = document.createElement('div');
+  div.className = 'skel card';
+  return div;
+}
+
+function fmtDate(d){
+  try{
+    const dt = new Date(d);
+    return dt.toLocaleDateString(document.documentElement.lang || 'fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+  }catch(e){ return d || ''; }
+}
+
+function itemCard(item){
+  const a = document.createElement('a');
+  a.href = item.link; a.target = '_blank'; a.rel = 'noopener'; a.className = 'card';
+  const img = document.createElement('img');
+  img.className = 'thumb';
+  img.loading = 'lazy';
+  img.alt = '';
+  img.src = item.image || 'https://picsum.photos/seed/pixelmeca/640/360';
+  const body = document.createElement('div');
+  body.className = 'item-body';
+  const h3 = document.createElement('h3'); h3.textContent = item.title || '(sans titre)';
+  const p = document.createElement('p'); p.textContent = item.summary || '';
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  const left = document.createElement('span'); left.textContent = item.source || '';
+  const right = document.createElement('time'); right.dateTime = item.date || ''; right.textContent = fmtDate(item.date);
+  meta.append(left, right);
+  body.append(h3,p);
+  a.append(img, body, meta);
+  return a;
+}
+
+async function fetchFeeds(){
+  const list = $('#list');
+  list.innerHTML = '';
+  for (let i=0;i<state.limit;i++) list.appendChild(skelCard());
+
+  const url = API + '?' + params();
+  const res = await fetch(url).catch(()=>null);
+  list.innerHTML = '';
+  if (!res || !res.ok){
+    var L = (function(){try{return localStorage.getItem('siteLang')||(navigator.language||'fr').slice(0,2)}catch(e){return 'fr'}})();
+    var D = (window.__pageDict && (window.__pageDict[L]||window.__pageDict.fr)) || {};
+    list.innerHTML = '<div class="empty">'+(D.msg_error||'Impossible de charger les actus pour le moment.')+'</div>';
+    return;
+  }
+  const data = await res.json();
+
+  // Render items
+  if (!data.items || !data.items.length){
+    var L = (function(){try{return localStorage.getItem('siteLang')||(navigator.language||'fr').slice(0,2)}catch(e){return 'fr'}})();
+    var D = (window.__pageDict && (window.__pageDict[L]||window.__pageDict.fr)) || {};
+    list.innerHTML = '<div class="empty">'+(D.msg_empty||'Aucun article trouvé.')+'</div>';
+  } else {
+    data.items.forEach(it => list.appendChild(itemCard(it)));
+  }
+
+  // Pagination
+  $('#prev').disabled = (data.page <= 1);
+  $('#next').disabled = (data.page >= data.pageCount);
+  $('#pageInfo').textContent = `Page ${data.page} / ${data.pageCount}`;
+
+  // Populate filters from FEEDS.json (embedded from server via headers? fetch separately)
+  try{
+    const ff = await fetch('feeds.json'); // same origin file
+    if (ff.ok){
+      const feeds = await ff.json();
+      const uniques = {
+        sources: Array.from(new Set(feeds.map(f => f.source))).sort(),
+        tags: Array.from(new Set(feeds.flatMap(f => f.tags || []))).sort()
+      };
+      const srcSel = $('#source'); srcSel.innerHTML = '<option value="">Toutes les sources</option>' + uniques.sources.map(s => `<option>${s}</option>`).join('');
+      const tagSel = $('#tag'); tagSel.innerHTML = '<option value="">Tous les tags</option>' + uniques.tags.map(s => `<option>${s}</option>`).join('');
+      if (state.source) srcSel.value = state.source;
+      if (state.tag) tagSel.value = state.tag;
+    }
+  }catch(e){}
+}
+
+function bindUI(){
+  $('#limit').value = String(state.limit);
+  $('#limit').addEventListener('change', e => { state.limit = parseInt(e.target.value,10)||24; state.page = 1; fetchFeeds(); });
+  $('#source').addEventListener('change', e => { state.source = e.target.value; state.page = 1; fetchFeeds(); });
+  $('#tag').addEventListener('change', e => { state.tag = e.target.value; state.page = 1; fetchFeeds(); });
+  $('#q').addEventListener('input', e => { state.q = e.target.value.trim(); state.page = 1; fetchFeeds(); });
+  $('#refresh').addEventListener('click', () => fetchFeeds());
+  $('#prev').addEventListener('click', () => { if (state.page>1){ state.page--; fetchFeeds(); }});
+  $('#next').addEventListener('click', () => { state.page++; fetchFeeds(); });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  bindUI();
+  fetchFeeds();
+});
+
+// mark aria-current on nav
+document.addEventListener('DOMContentLoaded', function(){
+  try{
+    var p=(location.pathname.split('/').pop()||'').toLowerCase();
+    document.querySelectorAll('nav a').forEach(function(a){
+      var f=(a.getAttribute('href')||'').split('#')[0].split('/').pop().toLowerCase();
+      if(f===p) a.setAttribute('aria-current','page');
+    });
+  }catch(e){};
+});
+
+// Register SW if present
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('/sw.js').catch(console.error);
+  });
+}
+</script>
+</body>
+</html>

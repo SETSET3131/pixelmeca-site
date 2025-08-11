@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><script>
+(function(){
+  if (window.__i18nEngineLoadedV3) return; window.__i18nEngineLoadedV3 = true;
+  function getLang(explicit){
+    var L = explicit || (function(){ try { return localStorage.getItem('siteLang'); } catch(e){ return null; } })() || (navigator.language || 'fr').slice(0,2);
+    return L;
+  }
+  window.applyI18n = function(dict, lang){
+    try{
+      var L = getLang(lang);
+      var F = function(k){ return (dict.fr && dict.fr[k]) || ""; };
+      document.documentElement.setAttribute('lang', L);
+      document.querySelectorAll('[data-i18n]').forEach(function(el){
+        var k = el.getAttribute('data-i18n');
+        var t = (dict[L] && dict[L][k]) || F(k) || el.textContent;
+        el.innerHTML = t;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+        var k = el.getAttribute('data-i18n-placeholder');
+        var t = (dict[L] && dict[L][k]) || F(k);
+        if (t) el.setAttribute('placeholder', t);
+      });
+      document.querySelectorAll('[data-i18n-attr]').forEach(function(el){
+        var spec = el.getAttribute('data-i18n-attr'); if(!spec) return;
+        spec.split(',').forEach(function(p){
+          var pr = p.split(':');
+          var a = (pr[0]||'').trim();
+          var k = (pr[1]||'').trim();
+          var t = (dict[L] && dict[L][k]) || F(k);
+          if (a && t) el.setAttribute(a, t);
+        });
+      });
+      document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===L); });
+      if (dict[L] && dict[L]['doc_title']) document.title = dict[L]['doc_title'];
+    }catch(e){}
+  };
+  window.setLang = function(lang){
+    try{ localStorage.setItem('siteLang', lang); }catch(e){}
+    if (window.__pageDict) applyI18n(window.__pageDict, lang);
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    if (window.__pageDict) applyI18n(window.__pageDict);
+  });
+})();
+</script>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Horaires &amp; Zone — PixelMécanique Toulouse</title>
+<link href="logo.png" rel="icon" type="image/png"/>
+<style>
+:root{--teal:#10bda6;--teal2:#0ea5a0;--ink:#111827;--slate:#1f2937;--line:#2b3545;--text:#f3f5f7;--muted:#c9d0d6;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:linear-gradient(135deg,var(--slate),var(--ink));min-height:100vh;position:relative;}
+body::before{content:"";position:fixed;inset:0;background:url('background_pixel_mecanique_dense.png') repeat;opacity:.12;pointer-events:none;z-index:-1;}
+a{color:var(--teal);text-decoration:none} a:hover{text-decoration:underline}
+header,footer{background:var(--slate);padding:.75rem 1rem;border-bottom:1px solid var(--line);box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-name{font-weight:700}
+nav a{margin:0 .5rem;font-weight:700;color:#f9fafb} nav a:hover{color:var(--teal)}
+.lang-switch{display:flex;gap:.5rem;}
+.lang-btn{background:var(--teal);color:#041016;padding:.3rem .7rem;border:none;border-radius:5px;cursor:pointer;font-weight:700;}
+.lang-btn.active{background:var(--teal2)} .lang-btn:hover{background:var(--teal2);}
+section{padding:2rem 1rem;max-width:1100px;margin:auto}
+h1,h2{color:var(--teal);margin:0 0 .8rem}
+.card{background:rgba(17,24,39,.32);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:1rem;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+footer{border-top:1px solid var(--line);text-align:center;font-size:.8rem;background:var(--slate);color:#9ca3af;padding:1rem;margin-top:2rem}
+@media (max-width:640px){
+  .bar{flex-wrap:wrap;gap:8px}
+  nav[aria-label="Navigation"]{display:flex;flex-wrap:wrap;gap:8px 6px}
+  nav[aria-label="Navigation"] a{display:inline-flex;align-items:center;padding:.38rem .62rem;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:.82rem}
+  .lang-switch{order:3;width:100%;justify-content:center;gap:10px;margin:6px 0 0}
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){try{var p=(location.pathname.split('/').pop()||'').toLowerCase();document.querySelectorAll('nav a').forEach(a=>{var f=(a.getAttribute('href')||'').split('#')[0].split('/').pop().toLowerCase(); if(f===p) a.setAttribute('aria-current','page');}));}catch(e){}});
+</script>
+<link crossorigin="" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" rel="stylesheet"/><script crossorigin="" defer="True" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><meta property="og:image" content="https://pixelmecaniquetls.netlify.app/og-cover.png"/>
+<meta name="twitter:image" content="https://pixelmecaniquetls.netlify.app/og-cover.png"/>
+<link rel="canonical" href="https://pixelmecaniquetls.netlify.app/horaires-zone.html"/>
+<meta name="description" content="PixelMécanique Toulouse : montage PC, optimisation, dépannage et assistance locale à Toulouse — devis gratuit."/>
+<meta property="og:url" content="https://pixelmecaniquetls.netlify.app/horaires-zone.html"/>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+<header>
+<div class="bar">
+<div class="brand-name" data-i18n="brand">PixelMécanique Toulouse</div>
+<nav aria-label="Navigation">
+<a data-i18n="nav_services" href="index.html#services">Services</a>
+<a data-i18n="nav_contact" href="index.html#contact">Contact</a>
+<a data-i18n="nav_hours" href="horaires-zone.html">Horaires &amp; Zone</a>
+<a data-i18n="nav_news" href="actu.html">Actus</a>
+<a data-i18n="nav_support" href="soutiens.html">Soutiens &amp; Dons</a>
+</nav>
+<div class="lang-switch">
+<button type="button" class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+<button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+<button type="button" class="lang-btn" data-lang="cs" onclick="setLang('cs')">CZ</button>
+</div>
+</div>
+</header>
+<main id="main">
+<section>
+<h1 data-i18n="h_title">Horaires &amp; zone d'intervention</h1>
+<div class="grid">
+<div class="card">
+<h2 data-i18n="h_hours">Horaires</h2>
+<table aria-label="Horaires d’ouverture" class="table" style="width:100%; text-align:center; font-size:1.1rem; border-collapse:collapse;">
+<tbody>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);"><th data-i18n="mon" scope="row" style="padding:8px;">Lundi</th><td style="padding:8px;">11:00 – 22:00</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);"><th data-i18n="tue" scope="row" style="padding:8px;">Mardi</th><td style="padding:8px;">11:00 – 22:00</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);"><th data-i18n="wed" scope="row" style="padding:8px;">Mercredi</th><td style="padding:8px;">11:00 – 22:00</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);"><th data-i18n="thu" scope="row" style="padding:8px;">Jeudi</th><td style="padding:8px;">11:00 – 22:00</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);"><th data-i18n="fri" scope="row" style="padding:8px;">Vendredi</th><td style="padding:8px;">11:00 – 22:00</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);"><th data-i18n="sat" scope="row" style="padding:8px;">Samedi</th><td style="padding:8px;">11:00 – 22:00</td></tr>
+<tr style="border-bottom:1px solid rgba(255,255,255,0.2);"><th data-i18n="sun" scope="row" style="padding:8px;">Dimanche</th><td style="padding:8px;">11:00 – 22:00</td></tr>
+</tbody>
+</table><div class="cta" style="margin-top:14px; display:flex; justify-content:center; gap:12px;"><a class="btn" data-i18n="call_btn" href="tel:0681748336" style="padding:0.55rem 1.2rem; font-size:1rem; border-radius:999px; border:1px solid var(--teal2); color:var(--text); background:rgba(14,165,160,0.15); font-weight:600; display:inline-flex; align-items:center; gap:8px; text-decoration:none;">📞 Appeler</a><a class="btn" data-i18n="wa_btn" href="https://wa.me/33681748336" rel="noopener" style="padding:0.55rem 1.2rem; font-size:1rem; border-radius:999px; border:1px solid var(--teal2); color:var(--text); background:rgba(37,211,102,0.15); font-weight:600; display:inline-flex; align-items:center; gap:8px; text-decoration:none;" target="_blank">💬 WhatsApp</a></div><p class="small" data-i18n="copied_msg" id="copiedMsg" style="display:none">Numéro copié ✅</p><p data-i18n="h_note" style="margin-top:1rem; text-align:center; font-size:1rem; font-weight:500;">Interventions urgentes possibles le soir : envoyez un message WhatsApp.</p></div>
+<div class="card">
+<h2 data-i18n="h_zone">Zone</h2>
+<div class="" style="padding:0; overflow:hidden; margin-top:.6rem">
+<div style="margin:0 0 .5rem 0;"><p data-i18n="fees_intro">Tarification simple et transparente, TTC :</p><p data-i18n="fees_header">Frais de déplacement (dans le rayon de 30 km)</p></div><table style="width:100%; font-size:1rem; border-collapse:collapse; margin-top:.5rem;"><thead><tr style="border-bottom:1px solid white;"><th data-i18n="fees_zone" style="padding:10px 12px; text-align:left;">Zone</th><th data-i18n="fees_price" style="padding:10px 12px; text-align:left;">Tarif</th></tr></thead><tbody><tr style="border-bottom:1px solid white;"><td data-i18n="z1" style="padding:10px 12px;">0 – 3 km (Toulouse intra‑muros)</td><td data-i18n="z1p" style="padding:10px 12px;">Gratuit</td></tr><tr style="border-bottom:1px solid white;"><td data-i18n="z2" style="padding:10px 12px;">3 – 10 km</td><td style="padding:10px 12px;">10 €</td></tr><tr style=""><td data-i18n="z3" style="padding:10px 12px;">10 – 30 km</td><td style="padding:10px 12px;">20 €</td></tr></tbody></table><div id="map-zone-idee" style="width:100%;height:220px;border:0;border-radius:12px;overflow:hidden;"></div><div style="display:flex;gap:10px;flex-wrap:wrap;font-size:0.85rem;margin-top:6px;"><span style="display:inline-flex;align-items:center;gap:5px;"><i style="width:12px;height:12px;background:#a3e635;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,0.5);"></i><span data-i18n="lg_z1">0–3 km</span></span><span style="display:inline-flex;align-items:center;gap:5px;"><i style="width:12px;height:12px;background:#fde047;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,0.5);"></i><span data-i18n="lg_z2">3–15 km</span></span><span style="display:inline-flex;align-items:center;gap:5px;"><i style="width:12px;height:12px;background:#fca5a5;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,0.5);"></i><span data-i18n="lg_z3">15–30 km</span></span></div>
+</div>
+</div>
+</div>
+</section>
+<section class="card">
+<h2 data-i18n="h_faq">Questions fréquentes</h2>
+<details open=""><summary data-i18n="h_q1">Vous récupérez l’ordinateur ou vous intervenez sur place ?</summary>
+<p data-i18n="h_a1">Les deux sont possibles. Pour un montage ou une réparation lourde, je peux récupérer la machine et la ramener sous 24–72h.</p>
+</details>
+<details><summary data-i18n="h_q2">Devis gratuit ?</summary>
+<p data-i18n="h_a2">Oui, diagnostic express par téléphone ou WhatsApp.</p>
+</details>
+<details><summary data-i18n="h_q3">Quel est le délai moyen d’intervention ?</summary><p data-i18n="h_a3">En général sous 24h pour les interventions à domicile, et souvent le jour même si disponible.</p></details><details><summary data-i18n="h_q4">Pouvez-vous intervenir à distance ?</summary><p data-i18n="h_a4">Oui, je préfère effectuer la maintenance sur mon lieu de travail (moins cher pour vous), mais je peux intervenir à distance si nécessaire.</p></details></section>
+</main>
+<footer data-i18n="footer_c">© 2025 — PixelMécanique Toulouse</footer>
+
+<script>
+window.addEventListener('load', function(){
+  if(!window.L) return;
+  var center=[43.6417, 1.4347]; // Proche 6 rue Jean Bartoli, Toulouse (approx.)
+  var mapEl=document.getElementById('map-zone-idee');
+  if(!mapEl) return;
+  var map=L.map(mapEl, {scrollWheelZoom:false}).setView(center, 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; OpenStreetMap'}).addTo(map);
+
+  // Cercles 3 km, 15 km, 30 km
+  var c3=L.circle(center,{radius:3000, color:'#84cc16', fillColor:'#a3e635', fillOpacity:0.25, weight:1}).addTo(map);
+  var c15=L.circle(center,{radius:15000, color:'#f59e0b', fillColor:'#fde047', fillOpacity:0.18, weight:1}).addTo(map);
+  var c30=L.circle(center,{radius:30000, color:'#ef4444', fillColor:'#fca5a5', fillOpacity:0.12, weight:1}).addTo(map);
+  var mk=L.marker(center).addTo(map).bindPopup('<strong>PixelMécanique</strong><br>6 rue Jean Bartoli, 31200 Toulouse');
+
+  // Adapter le zoom pour voir 30 km
+  map.fitBounds(c30.getBounds(), {padding:[10,10]});
+});
+</script><script>
+window.__pageDict = {
+  fr: {
+    doc_title:"Horaires & Zone — PixelMécanique Toulouse",
+    brand:"PixelMécanique Toulouse",
+    nav_services:"Services", nav_contact:"Contact", nav_hours:"Horaires & Zone", nav_news:"Actus", nav_support:"Soutiens & Dons",
+    h_title:"Horaires & Frais de déplacement", h_hours:"Horaires",
+    /* Anciennes clés conservées pour compatibilité */
+    h_h1:"Lundi : 11:00 – 22:00", h_h2:"Mardi : 11:00 – 22:00", h_h3:"Mercredi : 11:00 – 22:00",
+    h_h4:"Jeudi : 11:00 – 22:00", h_h5:"Vendredi : 11:00 – 22:00", h_h6:"Samedi : 11:00 – 22:00", h_h7:"Dimanche : 11:00 – 22:00",
+    h_note:"Interventions urgentes possibles le soir : envoyez un message WhatsApp.",
+    h_zone:"Zone", h_zone_txt:"",
+    h_faq:"Questions fréquentes",
+    h_q1:"Vous récupérez l’ordinateur ou vous intervenez sur place ?", h_a1:"Les deux sont possibles. Pour un montage ou une réparation lourde, je peux récupérer la machine et la ramener sous 24–72h.",
+    h_q2:"Devis gratuit ?", h_a2:"Oui, diagnostic express par téléphone ou WhatsApp.",
+    h_q3:"Quel est le délai moyen d’intervention ?", h_a3:"En général sous 24h pour les interventions à domicile, et souvent le jour même si disponible.",
+    h_q4:"Pouvez-vous intervenir à distance ?", h_a4:"Oui, je préfère effectuer la maintenance sur mon lieu de travail (moins cher pour vous), mais je peux intervenir à distance si nécessaire.",
+    /* Nouvelles clés nécessaires pour la table importée */
+    mon:"Lundi", tue:"Mardi", wed:"Mercredi", thu:"Jeudi", fri:"Vendredi", sat:"Samedi", sun:"Dimanche",
+    call_btn:"📞 Appeler", wa_btn:"💬 WhatsApp",
+    fees_header:"Frais de déplacement (dans le rayon de 30 km)", fees_intro:"Tarification simple et transparente, TTC :",
+    fees_zone:"Zone", fees_price:"Tarif", z1:"0 – 3 km (Toulouse intra‑muros)", z1p:"Gratuit", z2:"3 – 10 km", z3:"10 – 30 km",
+    lg_z1:"0–3 km", lg_z2:"3–15 km", lg_z3:"15–30 km"
+  },
+  en: {
+    doc_title:"Hours & Area — PixelMechanics Toulouse",
+    brand:"PixelMechanics Toulouse",
+    nav_services:"Services", nav_contact:"Contact", nav_hours:"Hours & Area", nav_news:"News", nav_support:"Support & Donations",
+    h_title:"Opening hours & travel fees", h_hours:"Hours",
+    /* Keep legacy keys */
+    h_h1:"Monday: 11:00 – 22:00", h_h2:"Tuesday: 11:00 – 22:00", h_h3:"Wednesday: 11:00 – 22:00",
+    h_h4:"Thursday: 11:00 – 22:00", h_h5:"Friday: 11:00 – 22:00", h_h6:"Saturday: 11:00 – 22:00", h_h7:"Sunday: 11:00 – 22:00",
+    h_note:"Urgent evening interventions possible — send a WhatsApp message.",
+    h_zone:"Area", h_zone_txt:"",
+    h_faq:"FAQ",
+    h_q1:"Do you pick up the PC or come onsite?", h_a1:"Both are possible. For complex repair/build, I can take the PC and bring it back within 24–72h.",
+    h_q2:"Free quote?", h_a2:"Yes, quick diagnosis by phone or WhatsApp.",
+    h_q3:"What is the average intervention time?", h_a3:"Usually within 24h for home visits, and often the same day if available.",
+    h_q4:"Can you work remotely?", h_a4:"Yes, I prefer doing the maintenance at my workshop (cheaper for you), but I can work remotely if needed.",
+    /* New keys used by imported table/buttons */
+    mon:"Monday", tue:"Tuesday", wed:"Wednesday", thu:"Thursday", fri:"Friday", sat:"Saturday", sun:"Sunday",
+    call_btn:"📞 Call", wa_btn:"💬 WhatsApp",
+    fees_header:"Travel fees (within a 30 km radius)", fees_intro:"Simple, transparent pricing (incl. VAT):",
+    fees_zone:"Zone", fees_price:"Price", z1:"0 – 3 km (Toulouse inner city)", z1p:"Free", z2:"3 – 10 km", z3:"10 – 30 km",
+    lg_z1:"0–3 km", lg_z2:"3–15 km", lg_z3:"15–30 km"
+  },
+  cs: {
+    doc_title:"Otevírací doba & oblast — PixelMechanika Toulouse",
+    brand:"PixelMechanika Toulouse",
+    nav_services:"Služby", nav_contact:"Kontakt", nav_hours:"Hodiny & Oblast", nav_news:"Novinky", nav_support:"Podpora & Dary",
+    h_title:"Otevírací doba a cestovní poplatky", h_hours:"Hodiny",
+    /* Zachovat staré klíče */
+    h_h1:"Pondělí: 11:00 – 22:00", h_h2:"Úterý: 11:00 – 22:00", h_h3:"Středa: 11:00 – 22:00",
+    h_h4:"Čtvrtek: 11:00 – 22:00", h_h5:"Pátek: 11:00 – 22:00", h_h6:"Sobota: 11:00 – 22:00", h_h7:"Neděle: 11:00 – 22:00",
+    h_note:"Naléhavé zásahy večer jsou možné — napište na WhatsApp.",
+    h_zone:"Oblast", h_zone_txt:"",
+    h_faq:"Časté dotazy",
+    h_q1:"Převezmete PC, nebo přijedete na místo?", h_a1:"Obojí je možné. U složitějších zásahů PC odvezu a vrátím do 24–72 h.",
+    h_q2:"Bezplatná nabídka?", h_a2:"Ano — rychlá diagnostika telefonem nebo přes WhatsApp.",
+    h_q3:"Jaká je průměrná doba zásahu?", h_a3:"Obvykle do 24 h pro návštěvy doma, často i tentýž den pokud je volno.",
+    h_q4:"Můžete pracovat na dálku?", h_a4:"Ano, dávám přednost údržbě v mé dílně (levnější pro vás), ale mohu pracovat i na dálku pokud je potřeba.",
+    /* Nové klíče použité v importované tabulce/tlačítkách */
+    mon:"Pondělí", tue:"Úterý", wed:"Středa", thu:"Čtvrtek", fri:"Pátek", sat:"Sobota", sun:"Neděle",
+    call_btn:"📞 Volat", wa_btn:"💬 WhatsApp",
+    fees_header:"Cestovní poplatky (v okruhu 30 km)", fees_intro:"Jednoduché a transparentní ceny včetně DPH:",
+    fees_zone:"Zóna", fees_price:"Cena", z1:"0 – 3 km (Toulouse – centrum)", z1p:"Zdarma", z2:"3 – 10 km", z3:"10 – 30 km",
+    lg_z1:"0–3 km", lg_z2:"3–15 km", lg_z3:"15–30 km"
+  }
+};
+if(window.applyI18n) applyI18n(window.__pageDict);
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('/sw.js').catch(console.error);
+  });
+}
+</script>
+</body></html>
