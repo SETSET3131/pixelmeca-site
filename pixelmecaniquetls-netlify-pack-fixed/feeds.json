@@ -1,0 +1,36 @@
+[
+  {
+    "source": "Les Numériques",
+    "url": "https://feeds.feedburner.com/lesnumeriques/news",
+    "tags": [
+      "High-Tech",
+      "France"
+    ]
+  },
+  {
+    "source": "Tom's Hardware FR",
+    "url": "https://www.tomshardware.fr/feed/",
+    "tags": [
+      "Hardware",
+      "France"
+    ]
+  },
+  {
+    "source": "Overclocking.com (FR)",
+    "url": "https://overclocking.com/feed/",
+    "tags": [
+      "Hardware",
+      "OC",
+      "France"
+    ]
+  },
+  {
+    "source": "GinjFo",
+    "url": "https://www.ginjfo.com/feed",
+    "tags": [
+      "Hardware",
+      "High-Tech",
+      "France"
+    ]
+  }
+]
